@@ -89,7 +89,7 @@ func (t Threading) Clone() Threading { return append(Threading(nil), t...) }
 // Reverse returns the threading read from the other selvedge, which is what threading the
 // same draft from the other side of the loom gives.
 func (t Threading) Reverse() Threading {
-	out := t
+	out := make(Threading, len(t))
 	for index := range t {
 		out[index] = t[len(t)-1-index]
 	}
